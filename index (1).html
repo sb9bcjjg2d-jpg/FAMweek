@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Familienwoche</title>
+<meta name="claude:search" content="Familien-Dashboard im Bento-Layout auf Deutsch und Englisch mit Wochenkalender, Aufgaben, Budgetbalken und Einkaufsliste. Prototyp mit Beispieldaten.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{background:#F8FAFC}
+.card{background:#fff;border:1px solid #f1f5f9;border-radius:1rem;box-shadow:0 1px 2px #0000000d;padding:1.5rem;min-width:0}
+.in{border:1px solid #e2e8f0;border-radius:.75rem;padding:.5rem .75rem;min-width:0;background:#fff}
+.btn{background:#2563EB;color:#fff;border-radius:.75rem;padding:.55rem 1rem;font-weight:600}#cal,[data-view=cal]{--c:#2563EB}[data-view=cook]{--c:#ea580c}#cook{--c:#ea580c}#tasks,[data-view=tasks]{--c:#059669}#money,[data-view=money]{--c:#EA580C}#goal,[data-view=goal]{--c:#CA8A04}#learn,[data-view=learn]{--c:#7C3AED}#meals,[data-view=meals]{--c:#DC2626}#shop,[data-view=shop]{--c:#0891B2}#mood,[data-view=mood]{--c:#DB2777}#sport,[data-view=sport]{--c:#4F46E5}[data-view=dash]{--c:#2563EB}
+body{background:#F1F5F9}.card{border-radius:1.5rem;box-shadow:0 6px 24px #0f172a0d}
+section h2{display:flex;align-items:center;gap:.6rem;font-size:1.05rem}
+section h2:before{content:"";width:.8rem;height:1.6rem;border-radius:99px;background:var(--c)}
+section .btn{background:var(--c)}
+[data-view] svg{color:var(--c)}[data-view].on{background:var(--c);color:#fff}[data-view].on svg{color:#fff}
+.stat{color:#fff;border:0}.stat p{color:#fff}
+
+#tasks,[data-view=tasks]{--c:#ec4899}#money,[data-view=money]{--c:#f4c430}#cal,[data-view=cal]{--c:#4596f7}#mood,[data-view=mood]{--c:#8b5cf6}#sport,[data-view=sport]{--c:#2fc48d}
+body{background:#fefbfd;color:#2a2340;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+h1{font-size:2rem!important;line-height:1.15;font-weight:800!important;letter-spacing:-.035em}
+.card{border:1px solid #efeaf2;border-radius:1.1rem;box-shadow:0 8px 24px #3b1d5a0a;border-top:4px solid var(--c,#8b5cf6);padding:1.25rem}
+section h2:before{display:none}
+.btn,section .btn{background:#f4c430;color:#2a2340;font-weight:800;border-radius:.7rem}
+[data-view]{font-weight:700;border-radius:.7rem}[data-view] svg{display:none}
+[data-view]:before{content:"";width:.6rem;height:.6rem;border-radius:2px;background:var(--c)}
+[data-view].on{background:#f1ecf8;color:#2a2340}
+.stat{color:#2a2340;position:relative;overflow:hidden;border:1px solid #efeaf2;border-top:4px solid var(--c)}
+.stat:after{content:"";position:absolute;right:-1.5rem;top:-1.5rem;width:6rem;height:6rem;border-radius:40% 60% 55% 45%;background:var(--c);opacity:.1}
+.stat p{color:#2a2340}.stat p:first-child,.stat div p{color:#6f6883;font-size:.8rem;font-weight:700}
+.eyebrow{color:#7c3aed;font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.4rem}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head><body class="text-slate-800 text-sm"><div id="app"></div>
+<script>
+const K='dash,cal,tasks,money,shop,search,hi,sub,add,events,open,left,done,spent,what,item,cost,cat,week,empty,demo,learn,meals,mood,sport,goal,mq,m1,m2,m3,minutes,goalw,trend,save,cook'.split(',');
+const L={de:['Übersicht','Kalender','Aufgaben','Budget','Einkauf','Suchen','Schön, dass du da bist, Alex.','Eure Woche ist im Blick. Schritt für Schritt.','Termin hinzufügen','Termine','Offene Aufgaben','Budget übrig','erledigt','Ausgaben','Was steht an?','Neuer Artikel','Betrag','Kategorie','Diese Woche','Nichts gefunden','Beispieldaten','Lernplan','Essensplan','Mein Befinden','Mein Sport','Sparziel Urlaub','Wie geht es dir heute?','Schlecht','Okay','Gut','Minuten','Wochenziel 150 Minuten','+12 % zur Vorwoche (Beispiel)','Gespart','Kochen'],
+en:['Overview','Calendar','Tasks','Budget','Shopping','Search','Good to have you here, Alex.','Your week at a glance. One step at a time.','Add event','Events','Open tasks','Budget left','done','Spending','What is planned?','New item','Amount','Category','This week','Nothing found','Sample data','Study plan','Meal plan','My mood','My exercise','Holiday savings','How are you today?','Bad','Okay','Good','Minutes','Weekly goal 150 minutes','+12% vs last week (sample)','Saved','Cooking']};
+let S={lang:'de',ev:[[0,'Mia: Schwimmen'],[1,'Ben: Fußball'],[2,'Alex: Zahnarzt'],[4,'Filmabend'],[5,'Wochenmarkt']],t:[['Müll rausbringen',0],['Zimmer aufräumen',0],['Schulzettel unterschreiben',1],['Katze füttern',1]],x:[['Lebensmittel',420],['Freizeit',160],['Schule',90]],s:[['Milch',0],['Brot',0],['Äpfel',1]]},q='',form=0,view='dash';
+S.l=[['Mia: Mathe üben (Di)',0],['Ben: Vokabeln (Do)',1]];S.m=['Nudeln','Curry','Suppe','Tacos','Pizza','Pfannkuchen','Lasagne'];S.g=650;S.mo={};S.sp=[30,0,45,0,20,0,0];
+try{const v=JSON.parse(localStorage.getItem('fw5'));if(v&&v.ev)Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem('fw5',JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i),T=k=>L[S.lang][K.indexOf(k)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const ic=n=>`<i data-lucide="${n}" class="w-4 h-4 shrink-0"></i>`;
+const eur=n=>new Intl.NumberFormat(S.lang,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const day=i=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7+i);return d};
+const hit=s=>s.toLowerCase().includes(q.toLowerCase());
+const label=t=>`<p class="text-xs font-medium text-slate-400">${t}</p>`;
+const ring=p=>`<svg viewBox="0 0 36 36" class="w-16 h-16 shrink-0" role="img" aria-label="${p}%"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#e2e8f0" stroke-width="3.5"/><circle cx="18" cy="18" r="15.9" fill="none" style="stroke:var(--c)" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${p} 100" transform="rotate(-90 18 18)"/><text x="18" y="21" text-anchor="middle" font-size="8" font-weight="700" fill="#1e293b">${p}%</text></svg>`;
+const list=(key)=>S[key].map((x,i)=>hit(x[0])?`<label class="flex gap-3 items-center py-2 border-b border-slate-50"><input type="checkbox" class="w-4 h-4 accent-blue-600" data-c="${key}" data-i="${i}" ${x[1]?'checked':''}><span class="${x[1]?'line-through text-slate-400':''}">${esc(x[0])}</span></label>`:'').join('')||label(T('empty'));
+const add=(id,key,ph)=>`<div class="flex gap-2 mt-3"><input id="${id}" class="in flex-1" placeholder="${T(ph)}" aria-label="${T(ph)}"><button class="btn" data-add="${key}" aria-label="+">+</button></div>`;
+const today=()=>(new Date().getDay()+6)%7;
+const card=(id,title,body,extra='')=>`<section id="${id}" class="card col-span-12 lg:col-span-6"><div class="flex justify-between items-center gap-2 mb-2"><h2 class="font-bold">${T(title)}</h2>${extra}</div>${body}</section>`;
+function more(){const min=S.sp.reduce((a,b)=>a+b,0),k=day(today()).toDateString();
+return card('learn','learn',list('l')+add('nl','l','what'))
++card('meals','meals',S.m.map((m,i)=>`<label class="flex gap-3 items-center mb-2"><span class="w-8 text-slate-400">${day(i).toLocaleDateString(S.lang,{weekday:'short'})}</span><input class="in flex-1" data-meal="${i}" value="${esc(m)}"></label>`).join(''))
++card('goal','goal',label(T('save')+': '+eur(S.g)+' / '+eur(1500))+`<div class="flex gap-2 mt-3"><input id="ga" type="number" min="1" class="in flex-1" placeholder="${T('cost')}" aria-label="${T('cost')}"><button class="btn" data-add="g" aria-label="+">+</button></div>`,ring(Math.min(100,Math.round(S.g/15))))
++card('mood','mood',label(T('mq'))+`<div class="grid grid-cols-3 gap-2 mt-3">${[1,2,3].map(n=>`<button class="in ${S.mo[k]==n?'!bg-blue-600 text-white':''}" data-mood="${n}">${T('m'+n)}</button>`).join('')}</div><div class="flex gap-2 mt-4">${[0,1,2,3,4,5,6].map(i=>{const v=S.mo[day(i).toDateString()]||0;return `<div class="flex-1 text-center"><div class="h-20 flex items-end rounded-full bg-slate-100"><div class="w-full rounded-full" style="height:${v*33}%;background:#DB2777"></div></div>${label(day(i).toLocaleDateString(S.lang,{weekday:'narrow'}))}</div>`}).join('')}</div>`)
++card('sport','sport',label(T('goalw'))+`<p class="text-2xl font-bold">${min} ${T('minutes')}</p><div class="flex gap-2 mt-4"><input id="sm" type="number" min="1" class="in flex-1" placeholder="${T('minutes')}" aria-label="${T('minutes')}"><button class="btn" data-add="sp" aria-label="+">+</button></div>`,ring(Math.min(100,Math.round(min/1.5))))}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let mon=0,ans='',busy=0;
+const fix=()=>S.ev.forEach(e=>{if(typeof e[0]=='number')e[0]=iso(day(e[0]))});
+function calendar(){const n=new Date(),f=new Date(n.getFullYear(),n.getMonth()+mon,1),len=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
+const evs=S.ev.filter(e=>e[0].startsWith(iso(f).slice(0,7))&&hit(e[1])).sort((a,b)=>(a[0]+(a[2]||'')).localeCompare(b[0]+(b[2]||'')));
+let g=[0,1,2,3,4,5,6].map(i=>label(day(i).toLocaleDateString(S.lang,{weekday:'short'}))).join('')+'<span></span>'.repeat((f.getDay()+6)%7);
+for(let i=1;i<=len;i++){const k=iso(new Date(f.getFullYear(),f.getMonth(),i)),c=evs.filter(e=>e[0]==k).length;g+=`<div class="rounded-lg py-1 ${k==iso(n)?'bg-blue-600 text-white':'bg-slate-50'}">${i}<div class="h-4 text-xs font-bold ${k==iso(n)?'':'text-pink-600'}">${c?'●'.repeat(Math.min(c,3)):''}</div></div>`}
+return `<section id="cal" class="card col-span-12"><div class="flex justify-between items-center mb-3"><button class="in" data-mon="-1" aria-label="zurück">‹</button><h2 class="font-bold">${f.toLocaleDateString(S.lang,{month:'long',year:'numeric'})}</h2><button class="in" data-mon="1" aria-label="weiter">›</button></div><div class="grid grid-cols-7 gap-1 text-center">${g}</div>${evs.map(e=>`<p class="mt-2 rounded-lg border border-slate-100 border-l-4 border-l-blue-500 p-2"><b>${new Date(e[0]+'T12:00').toLocaleDateString(S.lang,{day:'2-digit',month:'2-digit',year:'numeric'})} ${esc(e[2]||'')}</b> ${esc(e[1])}</p>`).join('')}</section>`}
+function cook(){const c=S.cook||{};const f=(id,l)=>`<label class="block font-bold mb-2">${l}<input id="${id}" class="in w-full mt-1 font-normal" data-cook="${id}" value="${esc(c[id]||'')}"></label>`;
+return `<section id="cook" class="card col-span-12"><h2 class="font-bold mb-3">${tr('Was koche ich heute?','What shall I cook today?')}</h2>${f('have',tr('Was habt ihr da?','What do you have?'))}${f('stores',tr('Läden in der Nähe','Shops nearby'))}${f('kidsf',tr('Was mögen die Kinder (nicht)?','What do the kids (not) like?'))}${f('limit',tr('Zeit und Budget, z. B. 30 Minuten, 10 €','Time and budget, e.g. 30 minutes, €10'))}<button class="btn" data-cookgo>${tr('Vorschlag holen','Get an idea')}</button><div id="ans" class="mt-3 whitespace-pre-wrap" aria-live="polite">${esc(ans)}</div>${/EINKAUF:/.test(ans)&&!busy?`<button class="in mt-3 font-bold" data-toshop>${tr('Auf die Einkaufsliste','Add to shopping list')}</button>`:''}</section>`}
+async function askCook(){if(busy)return;busy=1;ans='Ich überlege …';render();const show=t=>{ans=t;const a=$('ans');if(a)a.textContent=t};
+try{const ai=window.claude&&await window.claude.use('sample');if(!ai){show('Die KI ist in dieser Ansicht nicht verfügbar.')}else{const c=S.cook||{};
+const r=await ai(`Du hilfst Eltern beim Kochen. Antworte auf ${S.lang=='de'?'Deutsch':'Englisch'}, kurz, ohne Markdown. Schlage EIN familientaugliches Gericht vor: Name, Dauer, Schritte, geschätzte Kosten der fehlenden Zutaten (als Schätzung kennzeichnen, keine Angebote erfinden). Letzte Zeile genau so: EINKAUF: Zutat; Zutat\nVorhanden: ${c.have||'-'}\nLäden: ${c.stores||'-'}\nKinder: ${c.kidsf||'-'}\nZeit und Budget: ${c.limit||'-'}`,{onText:x=>show(x.text),cache:false});show(r.text)}}
+catch(e){show('Das hat gerade nicht geklappt. Bitte versuch es später noch einmal.')}busy=0;render()}
+function main(){const open=S.t.filter(t=>!t[1]).length,pct=S.t.length?Math.round((S.t.length-open)/S.t.length*100):0,spent=S.x.reduce((a,x)=>a+x[1],0);
+const stat=(l,v,badge,c)=>`<div class="card stat col-span-6 lg:col-span-3" style="--c:${c}"><div>${label(T(l))}</div><p class="text-2xl font-bold my-2">${v}</p><span class="text-xs font-bold text-emerald-700">${badge}</span></div>`;
+return `${stat('events',S.ev.filter(e=>e[0]>=iso(day(0))&&e[0]<=iso(day(6))).length,T('week'),'#ec4899')}${stat('open',open,pct+'% '+T('done'),'#f4c430')}${stat('left',eur((S.b||1000)-spent),Math.round(((S.b||1000)-spent)/(S.b||1000)*100)+'%','#2fc48d')}${stat('sport',S.sp.reduce((a,b)=>a+b,0)+' min',T('week'),'#4596f7')}
+${calendar()}
+${cook()}
+<section id="tasks" class="card col-span-12 lg:col-span-4"><div class="flex justify-between items-center"><h2 class="font-bold">${T('tasks')}</h2>${ring(pct)}</div>${list('t')}${add('nt','t','tasks')}</section>
+<section id="money" class="card col-span-12 lg:col-span-4"><h2 class="font-bold mb-1">${T('money')}</h2>${label(T('spent')+': '+eur(spent)+' / '+eur((S.b||1000)))}${S.x.map((x,i)=>`<div class="mt-4"><div class="flex justify-between"><span>${esc(x[0])}</span><b>${eur(x[1])}</b></div><div class="h-2 rounded-full bg-slate-100 mt-1"><div class="h-2 rounded-full" style="width:${Math.min(100,x[1]/(S.b||1000)*100)}%;background:${['#EA580C','#2563EB','#7C3AED','#059669','#DB2777'][i%5]}"></div></div></div>`).join('')}<div class="flex flex-wrap gap-2 mt-4"><input id="cat" class="in flex-1" placeholder="${T('cat')}" aria-label="${T('cat')}"><input id="amt" type="number" min="1" class="in w-24" placeholder="${T('cost')}" aria-label="${T('cost')}"><button class="btn" data-add="x" aria-label="+">+</button></div></section>
+<section id="shop" class="card col-span-12 lg:col-span-4"><h2 class="font-bold mb-2">${T('shop')}</h2>${list('s')}${add('ns','s','item')}</section>${more()}`}
+const NAV=[['dash','dash','layout-dashboard'],['cal','cal','calendar'],['cook','cook','utensils'],['tasks','tasks','check-square'],['money','money','wallet'],['goal','goal','piggy-bank'],['learn','learn','book-open'],['meals','meals','utensils'],['shop','shop','shopping-cart'],['mood','mood','smile'],['sport','sport','activity']];
+const links=c=>NAV.map(n=>`<button data-view="${n[0]}" class="flex gap-3 items-center rounded-xl px-3 py-2 ${c} ${view==n[0]?'on':'hover:bg-slate-100'}">${ic(n[2])}${T(n[1])}</button>`).join('');
+function render(){fix();$('grid').innerHTML=main();if(view=='dash')['goal','learn','meals'].forEach(i=>$(i).remove());else [...$('grid').children].forEach(el=>{if(el.id!=view)el.remove();else el.classList.remove('lg:col-span-4','lg:col-span-6')});lucide.createIcons()}
+const tr=(de,en)=>S.lang=='de'?de:en;
+function welcome(){const keep={};['me','kids','bud'].forEach(i=>{if($(i))keep[i]=$(i).value});
+const f=(id,l,type='text')=>`<label class="block font-bold mb-3">${l}<input id="${id}" type="${type}" value="${esc(keep[id]||'')}" class="in block w-full mt-1 font-normal"></label>`;
+const feat=[['calendar','#4596f7',tr('Alle Termine im Blick','Every date in view'),tr('Monatskalender mit Uhrzeiten für die ganze Familie.','A monthly calendar with times for the whole family.')],['utensils','#ea580c',tr('Was koche ich heute?','What shall I cook?'),tr('Ideen und Einkaufsliste aus euren Vorräten.','Ideas and a shopping list from what you have.')],['wallet','#eab308',tr('Geld im Griff','Money under control'),tr('Ausgaben und Sparziele übersichtlich.','Spending and savings goals at a glance.')],['smile','#ec4899',tr('Zeit für euch','Time for you'),tr('Stimmung und Sport, nur für Eltern.','Mood and exercise, just for parents.')]];
+$('app').innerHTML=`<div class="min-h-screen flex flex-col px-5 md:px-12 py-5" style="background:linear-gradient(135deg,#fdf2f8,#fefce8 45%,#eff6ff)">
+<header class="flex justify-between items-center gap-3"><p class="font-extrabold tracking-widest">FAMILIENWOCHE<span class="text-pink-500">.</span></p><select id="lang" class="in" aria-label="Language"><option value="de">Deutsch</option><option value="en">English</option></select></header>
+<div class="flex-1 grid lg:grid-cols-5 gap-10 items-center py-10"><div class="lg:col-span-3"><p class="eyebrow">${tr('Für Eltern, die alles im Kopf haben','For parents who juggle everything')}</p><h1 style="font-size:clamp(2.4rem,6vw,4.5rem)!important" class="mb-5">${tr('Weniger Chaos.','Less chaos.')}<br><span class="text-violet-600">${tr('Mehr Familienzeit.','More family time.')}</span></h1><p class="text-lg text-slate-600 max-w-xl">${tr('Plant Termine, Essen, Einkauf und Geld an einem Ort.','Plan dates, meals, shopping and money in one place.')}</p></div>
+<div class="card lg:col-span-2" style="--c:#ec4899"><h2 class="text-xl font-extrabold mb-4">${tr('Schön, dass du da bist!','Great to have you here!')}</h2>${f('me',tr('Dein Vorname','Your first name'))}${f('kids',tr('Kinder, mit Komma getrennt (freiwillig)','Children, comma separated (optional)'))}${f('bud',tr('Monatsbudget in € (freiwillig)','Monthly budget in € (optional)'),'number')}<button class="btn w-full" data-start>${tr('Kostenlos ausprobieren','Try it for free')}</button><p id="err" role="alert" class="text-red-600 mt-2"></p><p class="text-xs text-slate-500">${tr('Testversion: Deine Eingaben werden in diesem Browser gespeichert.','Test version: your entries are saved in this browser.')}</p></div></div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${feat.map(x=>`<div class="card" style="--c:${x[1]}"><span style="color:${x[1]}">${ic(x[0])}</span><h3 class="font-extrabold my-1">${x[2]}</h3><p class="text-slate-500">${x[3]}</p></div>`).join('')}</div></div>`;
+$('lang').value=S.lang;lucide.createIcons()}
+function draw(){document.documentElement.lang=S.lang;if(!S.name)return welcome();
+$('app').innerHTML=`<div id="top" class="max-w-6xl mx-auto p-4 md:p-8"><p class="text-xl font-extrabold tracking-widest mb-3">FAMILIENWOCHE<span class="text-pink-500">.</span></p><nav class="flex flex-wrap gap-1 pb-3 mb-4 border-b border-slate-100">${links('text-xs')}</nav><div class="flex flex-wrap gap-3 items-center mb-8"><input id="q" class="in flex-1 max-w-sm" placeholder="${T('search')}" aria-label="${T('search')}" value="${esc(q)}"><select id="lang" class="in ml-auto" aria-label="Language"><option value="de">Deutsch</option><option value="en">English</option></select><span class="w-10 h-10 rounded-full bg-blue-600 text-white grid place-content-center font-bold">${esc(S.name[0].toUpperCase())}</span></div>
+<div class="flex flex-wrap gap-4 justify-between items-center mb-6"><div><p class="eyebrow">${T('dash')}</p><h1>${T('hi').replace('Alex',()=>esc(S.name))}</h1><p class="text-slate-500">${T('sub')} </p></div><button class="btn" data-form>${T('add')}</button></div>
+${form?`<div class="card mb-6 flex flex-wrap gap-2"><input id="what" class="in flex-1" placeholder="${T('what')}" aria-label="${T('what')}"><input id="d" type="date" class="in" value="${iso(new Date())}" aria-label="Datum"><input id="tm" type="time" class="in" aria-label="Uhrzeit"><button class="btn" data-add="ev">${T('add')}</button></div>`:''}
+<div id="grid" class="grid grid-cols-12 gap-6"></div><button data-reset class="mt-8 text-xs underline text-slate-500">${tr('Neu starten','Start over')}</button></div>`;
+$('lang').value=S.lang;render()}
+$('app').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,v=i=>$(i).value.trim();
+if('start' in d){if(!v('me'))return $('err').textContent=tr('Bitte gib deinen Vornamen ein.','Please enter your first name.');
+Object.assign(S,{name:v('me'),kids:v('kids').split(',').map(x=>x.trim()).filter(Boolean),b:+v('bud')||1000,ev:[],t:[],x:[],s:[],l:[],m:['','','','','','',''],g:0,sp:[0,0,0,0,0,0,0],mo:{},cook:{}});ans='';view='dash';save();return draw()}
+if('reset' in d){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich alles löschen? Nochmal tippen';return}S.name='';save();return draw()}
+if(d.mon){mon+=+d.mon;return render()}
+if('cookgo' in d)return askCook();
+if('toshop' in d){ans.split('EINKAUF:')[1].split(';').map(x=>x.trim()).filter(Boolean).forEach(x=>S.s.push([x,0]));save();b.remove();return}
+if(d.view){view=d.view;return draw()}
+if(d.mood){S.mo[day(today()).toDateString()]=+d.mood;save();return render()}
+if('form' in d){form=1-form;return draw()}
+if(d.add=='ev'&&v('what')){S.ev.push([v('d')||iso(new Date()),v('what'),v('tm')]);form=0;save();return draw()}
+if(d.add=='t'&&v('nt'))S.t.push([v('nt'),0]);else if(d.add=='s'&&v('ns'))S.s.push([v('ns'),0]);else if(d.add=='x'&&v('cat')&&+v('amt')>0)S.x.push([v('cat'),+v('amt')]);else if(d.add=='l'&&v('nl'))S.l.push([v('nl'),0]);else if(d.add=='g'&&+v('ga')>0)S.g+=+v('ga');else if(d.add=='sp'&&+v('sm')>0)S.sp[today()]+=+v('sm');else return;
+save();render()};
+$('app').oninput=e=>{if(e.target.id=='q'){q=e.target.value;render()}};
+$('app').onchange=e=>{const t=e.target;if(t.dataset.cook){S.cook={...S.cook,[t.dataset.cook]:t.value};save()}else if(t.dataset.meal){S.m[+t.dataset.meal]=t.value;save()}else if(t.id=='lang'){S.lang=t.value;save();draw()}else if(t.dataset.c){S[t.dataset.c][+t.dataset.i][1]=t.checked?1:0;save();render()}};
+draw();
+</script></body></html>
